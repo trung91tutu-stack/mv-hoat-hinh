@@ -35,3 +35,10 @@
   Wifi motif (3 bars → 0 → one last flicker), Phone + Bubble ("Đã xem", "Không gửi được"), Toast, Tower, GTitle, Noise, Scan.
 - Story beats as UI states: seen-no-reply, send fails at 99%, retry ×3, draft never sent, "Đang kết nối lại…" forever.
 - Never put a glow circle on a face/head; props in a hand must sit ON the palm (check stills).
+
+## Winter look (hook12 "Và Thế Giới Đã Mất Đi Một Người Cô Đơn")
+- Kit: Snow (3 depths, gold flakes as it warms), SnowGround, Town (snow roofs, chimney smoke, warm 0..1 windows),
+  Aurora (heart), Snowman, Lantern, Steps (footprints), Breath puffs, Scarf (red motif), Glow (warm wash), frosted glass.
+- Arc = cold → warm: blue sky/dark windows at start, pink sky + lit windows + gold snow after she arrives.
+- Read the lyric's meaning before choosing a mood: "mất đi một người cô đơn" = he's no longer lonely (a love song).
+- A prop handed over (scarf) must disappear from the giver afterwards; put frost/glass layers BEHIND foreground people.

@@ -107,7 +107,7 @@ const Flock: React.FC<{ n?: number; y: number; sp?: number; s?: number; dir?: 1 
   const f = useCurrentFrame();
   return <g>{Array.from({ length: n }).map((_, i) => { const x = ((f * sp + i * 210) % 1500) - 200; return <Crane key={i} x={dir > 0 ? x : W - x} y={y + Math.sin(f / 12 + i) * 50 + (i % 3) * 70} s={s * (0.7 + (i % 3) * 0.2)} r={dir > 0 ? -8 : 8} />; })}</g>;
 };
-const Mountains: React.FC<{ cam?: number }> = ({ cam = 0 }) => <g>
+export const Mountains: React.FC<{ cam?: number }> = ({ cam = 0 }) => <g>
   <g transform={`translate(${-cam * 0.2},0)`}><path d="M-200,1250 L150,700 L400,1000 L650,560 L950,980 L1250,640 L1500,1250 Z" fill="#8a9ac8" /><path d="M150,700 L230,820 L190,830 L120,760 Z M650,560 L740,690 L690,700 L600,640 Z M1250,640 L1330,760 L1280,770 L1200,700 Z" fill="#fff" /></g>
   <g transform={`translate(${-cam * 0.5},0)`}><path d="M-300,1500 L100,1000 L420,1300 L760,900 L1100,1300 L1400,1050 L1600,1500 Z" fill="#5a6898" /><path d="M100,1000 L180,1100 L60,1060 Z M760,900 L850,1010 L700,990 Z" fill="#f4f6fa" /></g>
 </g>;
