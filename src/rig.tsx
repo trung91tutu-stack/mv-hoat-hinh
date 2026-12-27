@@ -24,6 +24,9 @@ export const COL = {
   uniform: false, // school uniform: short-sleeve shirt (jacket / dress colour) with pocket + badge, tucked in
   skirt: "", // woman with uniform: pleated skirt colour (empty = trousers in `legs`)
   bag: "", // backpack colour (straps in front, pack on the back view)
+  gown: "", // woman: floor-length wedding skirt colour (empty = none)
+  veil: false, // woman: bridal veil + pearl tiara
+  bow: "", // man: bow tie colour + boutonniere (empty = none)
   legs: "", // woman: trouser colour under the tunic (áo dài / uniform); empty = bare legs // woman: stage look (sequin dress, tulle, belt, heels, earrings, hair clip, hair highlights)
 };
 
@@ -174,6 +177,8 @@ export const Man: React.FC<{ x: number; y: number; s?: number; pose?: Pose; brea
                 <rect x={-44} y={-262} width={88} height={14} rx={4} fill="#2c2c34" />
                 <rect x={-8} y={-264} width={16} height={18} rx={3} fill="#c9b27a" />
                 {o.collar && <path d="M-44,-486 L0,-472 L-10,-440 Z M44,-486 L0,-472 L10,-440 Z" fill={o.collar} />}
+                {o.bow && <g><path d="M0,-468 L-26,-482 L-26,-452 Z M0,-468 L26,-482 L26,-452 Z" fill={o.bow} /><circle cy={-468} r={7} fill={o.bow} />
+                  <g transform="translate(-52,-420)"><circle r={13} fill="#fff" /><circle r={6} fill="#ffd6e0" /><path d="M4,10 L12,30" stroke="#5a9a4a" strokeWidth={4} /></g></g>}
               </>
             )}
           </g>
@@ -242,6 +247,7 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
               d={`M-58,-70 C-96,20 ${-104 + sw},110 ${-80 + sw2},180 Q-40,200 0,190 Q40,200 ${80 + sw2},180 C${104 + sw},110 96,20 58,-70 Z`}
               fill={o.hairF}
             />
+            {o.veil && <path d={`M-46,-110 C-120,0 ${-150 + sw},240 ${-170 + sw2},430 Q0,470 ${170 + sw2},430 C${150 + sw},240 120,0 46,-110 Z`} fill="#fff" opacity={0.42} />}
             <path d={`M30,-60 C70,20 ${74 + sw},110 ${60 + sw2},176 Q70,180 ${80 + sw2},180 C${104 + sw},110 96,20 58,-70 Z`} fill="#000" opacity={0.18} />
             {o.glam && (
               <g fill="none" stroke={o.hairFHi} strokeLinecap="round" opacity={0.85}>
@@ -284,6 +290,15 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
           ) : <>
           <path d={`M-48,-440 L48,-440 L${80 + sw * 0.3},-190 Q0,-176 ${-80 + sw * 0.3},-190 Z`} fill={o.dress} />
           <path d={`M18,-440 L48,-440 L${80 + sw * 0.3},-190 L44,-186 Z`} fill="#000" opacity={0.3} />
+          {o.gown && <g>
+            <path d={`M-52,-340 L52,-340 C84,-200 ${140 + sw * 0.3},-70 ${158 + sw * 0.4},0 Q0,22 ${-158 + sw * 0.4},0 C-140,-70 -84,-200 -52,-340 Z`} fill={o.gown} />
+            <path d={`M20,-340 L52,-340 C84,-200 ${140 + sw * 0.3},-70 ${158 + sw * 0.4},0 L70,8 Z`} fill="#000" opacity={0.08} />
+            <path d={`M-30,-320 Q${-70 + sw * 0.3},-150 ${-90 + sw * 0.4},4 M24,-320 Q${50 + sw * 0.3},-150 ${70 + sw * 0.4},8`} stroke="#000" strokeOpacity={0.07} strokeWidth={4} fill="none" />
+            <path d={`M${-158 + sw * 0.4},0 ${Array.from({ length: 10 }).map((_, i) => `q16,14 32,0`).join(" ")}`} fill="none" stroke="#fff" strokeWidth={5} opacity={0.8} />
+            <rect x={-52} y={-350} width={104} height={14} rx={6} fill="#f6e7c8" />
+          </g>}
+          {/* the wide skirt would hide the left arm drawn behind it: draw it again on top */}
+          {o.gown && <Limb x={-50} y={-430} a1={lA1} a2={lA2} l1={100} l2={96} w={24} c={o.skin} shade={o.skinShade} end={<circle r={13} fill={o.skin} />} />}
           </>}
           <path d="M-48,-440 Q0,-420 48,-440" fill="none" stroke="#333342" strokeWidth={4} />
           {o.collar && !back && <path d="M-34,-446 L0,-430 L-8,-402 Z M34,-446 L0,-430 L8,-402 Z" fill={o.collar} />}
@@ -317,6 +332,7 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
             <path d={`M-50,-70 C-62,-20 ${-60 + sw * 0.4},30 ${-46 + sw * 0.5},60 L-36,10 Z`} fill={o.hairF} />
             <path d={`M50,-70 C62,-20 ${60 + sw * 0.4},30 ${46 + sw * 0.5},60 L36,10 Z`} fill={o.hairF} />
             <path d="M-20,-118 C10,-126 34,-110 40,-90" fill="none" stroke={o.hairFHi} strokeWidth={6} strokeLinecap="round" />
+            {o.veil && <g fill="#fffaf0">{[-36, -24, -12, 0, 12, 24, 36].map((tx, i) => <circle key={i} cx={tx} cy={-112 - Math.cos(tx / 40) * 8} r={i === 3 ? 7 : 4.5} />)}</g>}
             {o.eyes && !back && (
               <g>
                 <Eye x={-18} y={-60} r={12.5} iris={o.iris} lash="#2a1410" side={-1} lashes />
@@ -351,6 +367,7 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
               </g>
             )}
             {back && <path d={`M-52,-70 C-56,-130 56,-130 52,-70 C60,0 ${50 + sw},80 ${40 + sw2},150 L${-40 + sw2},150 C${-50 + sw},80 -60,0 -52,-70 Z`} fill={o.hairF} />}
+            {back && o.veil && <path d={`M-48,-110 C-110,0 ${-140 + sw},240 ${-160 + sw2},430 Q0,460 ${160 + sw2},430 C${140 + sw},240 110,0 48,-110 Z`} fill="#fff" opacity={0.45} />}
           </g>
         </g>
       </g>
@@ -482,10 +499,12 @@ export const WomanSide: React.FC<{ x: number; y: number; s?: number; dir?: 1 | -
       <g transform={`translate(0,${bob})`}>
         {/* long hair flows behind */}
         <path d={`M-10,-560 C-70,-540 -80,-440 ${-70 + sw},-330 Q-40,-300 -10,-340 Q-20,-440 20,-520 Z`} fill={o.hairF} />
+        {o.veil && <path d={`M0,-560 C-90,-520 ${-150 + sw},-300 ${-200 + sw * 2},-90 Q-120,-60 -40,-120 Q-30,-400 20,-540 Z`} fill="#fff" opacity={0.45} />}
         {armL(p + Math.PI, true)}
         {leg(p + Math.PI, true)}
         {leg(p, false)}
         <path d={`M-30,-440 L30,-440 L${62 + sw * 0.4},-190 Q0,-180 ${-58 + sw * 0.4},-190 Z`} fill={o.dress} />
+        {o.gown && <path d={`M-32,-340 L32,-340 C60,-200 ${100 + sw},-60 ${118 + sw},0 Q0,14 ${-110 + sw},0 C-90,-80 -56,-200 -32,-340 Z`} fill={o.gown} />}
         <rect x={-10} y={-470} width={22} height={34} fill={o.skinShade} />
         <ellipse cx={4} cy={-512} rx={40} ry={50} fill={o.skin} />
         <path d="M38,-520 Q50,-508 38,-500 Z" fill={o.skin} />

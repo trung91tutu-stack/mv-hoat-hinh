@@ -35,3 +35,9 @@
   Wifi motif (3 bars → 0 → one last flicker), Phone + Bubble ("Đã xem", "Không gửi được"), Toast, Tower, GTitle, Noise, Scan.
 - Story beats as UI states: seen-no-reply, send fails at 99%, retry ×3, draft never sent, "Đang kết nối lại…" forever.
 - Never put a glow circle on a face/head; props in a hand must sit ON the palm (check stills).
+
+## Wedding / "một đời" look (hook12)
+- rig outfit flags: `gown` (floor-length skirt; left arm redrawn on top), `veil` (veil + pearl tiara), `bow` (bow tie + boutonniere).
+- Kit: Arch (flower arch, `sil` for silhouette), Petals, Bouquet (BQ pose), Ring (glint), Bulbs, Chairs + Aisle, Mirror, House, Frame, Mini (a whole scene shrunk into a box: polaroid, season panels, film strip, photo frames).
+- A lifetime arc = three outfit stages (wed / life / old: grey hair); the aging walk switches stage with a white flash mid-stride.
+- Kiss = ManSide(nod=1) + WomanSide(dir=-1) as silhouettes (brightness 0.18) against a big sun.
