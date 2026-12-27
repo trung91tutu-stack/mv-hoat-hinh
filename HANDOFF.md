@@ -26,6 +26,7 @@ từ trang releases `asr-models` của k2-fsa/sherpa-onnx trên GitHub, giải n
 - Hook7 Thiên Thần Giáng Trần (hook7), HenGapEmDuoiAnhTrang (hook8, song8)
 - AnhDaXungDangVoiEmChua v1 (hook9), AnhDaXungDangV2 + AnhDaXungDang60 (hook10, song9, 1:03→hết / bản 60s anime)
 - MatKetNoi (hook11, song10, 2:00→hết, phong cách công nghệ, bản v2 có bối cảnh chi tiết)
+- NgamPhaoHoa (hook12, song11 "Rồi Ta Sẽ Ngắm Pháo Hoa Cùng Nhau", 0:37→2:29, đêm giao thừa: pháo hoa `Firework`/`Show`, phản chiếu sông `River`, sân thượng `Roof`, đèn trời, lịch xé, đếm ngược theo beat)
 - Các bài cũ hơn: hook2–hook6 (Không Thể Say, Người Im Lặng, Đáng Lý, Thế Giới Của Anh, Exit Sign, Người Gieo Mầm Xanh).
   Ảnh riêng `public/school*` không đưa lên repo nên các bài đó cần ảnh gốc nếu muốn render lại.
 
