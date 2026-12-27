@@ -41,3 +41,7 @@
 - Kit: Arch (flower arch, `sil` for silhouette), Petals, Bouquet (BQ pose), Ring (glint), Bulbs, Chairs + Aisle, Mirror, House, Frame, Mini (a whole scene shrunk into a box: polaroid, season panels, film strip, photo frames).
 - A lifetime arc = three outfit stages (wed / life / old: grey hair); the aging walk switches stage with a white flash mid-stride.
 - Kiss = ManSide(nod=1) + WomanSide(dir=-1) as silhouettes (brightness 0.18) against a big sun.
+- "Rối mắt" fix (hook12 v2): one particle type per scene at half count (petals/hearts only on key beats); no drifting light leak
+  (Polish12 = grain + soft vignette); thin rim light; hard cuts inside a chapter, fades only between chapters; one camera move per
+  scene, beat punch only in the chorus; fewer, bigger arch flowers; half the guests. Background life instead: Clouds, Birds, Smoke,
+  Curtains, flickering windows, swaying lamp, shooting star.
