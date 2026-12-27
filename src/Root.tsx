@@ -10,6 +10,7 @@ import { Hook9Composition } from "./hook9";
 import { Hook10Composition, Hook10ShortComposition } from "./hook10";
 import { Hook11Composition } from "./hook11";
 import { Hook12Composition } from "./hook12";
+import { Hook13Composition } from "./hook13";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
       <Hook10ShortComposition />
       <Hook11Composition />
       <Hook12Composition />
+      <Hook13Composition />
     </>
   );
 };

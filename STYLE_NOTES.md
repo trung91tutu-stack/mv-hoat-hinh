@@ -42,3 +42,5 @@
 - Arc = cold → warm: blue sky/dark windows at start, pink sky + lit windows + gold snow after she arrives.
 - Read the lyric's meaning before choosing a mood: "mất đi một người cô đơn" = he's no longer lonely (a love song).
 - A prop handed over (scarf) must disappear from the giver afterwards; put frost/glass layers BEHIND foreground people.
+- hook13 (v2): Forest (2-depth snowy pines), Fence, Bokeh, Rise (hearts), Hug (side views facing, his arm round her,
+  sway/spin). Thin foreground branch strips across the top read as a railing — don't.
