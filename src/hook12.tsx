@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Composition, Easing, interpolate, Sequence, static
 import { Enter, SceneWrap } from "./Composition";
 import { BEATS12 } from "./beats12";
 import { ENV12 } from "./env12";
+import { ENV12V } from "./env12v";
 import { Polaroid, Polish } from "./hook2";
 import { clamp, ease, HAND, Petals, TITLE, useFonts } from "./hook6";
 import { Defs, Heart, Hearts, Spin, Stars } from "./hook7";
@@ -21,13 +22,15 @@ const W = 1080;
 const H = 1920;
 const T = 12;
 const START = 37.0;
+const S45 = 82.8;
 const END = 149.6;
 const fr = (t: number) => Math.round(t * FPS);
 const A = (t: number) => t - START;
 
 const AtCtx = createContext(0);
+const EnvCtx = createContext<number[]>(ENV12);
 const useAbs = () => useContext(AtCtx) + useCurrentFrame();
-const useLvl = () => ENV12[Math.min(ENV12.length - 1, useAbs())] ?? 0;
+const useLvl = () => { const e = useContext(EnvCtx); return e[Math.min(e.length - 1, useAbs())] ?? 0; };
 const rnd = (n: number) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
 // ---------- cast: one look each for the whole video (winter coats, her in Tết red) ----------
@@ -117,7 +120,9 @@ const Skyline: React.FC<{ y: number; cam?: number; bridge?: boolean }> = ({ y, c
     <g transform={`translate(${-cam * 0.1},0)`}>{BLD.map((b, i) => {
       const cols = Math.floor(b.w / 17), rows = Math.floor(b.h / 26);
       return <g key={i}><rect x={b.x} y={y - b.h} width={b.w} height={b.h} fill="#130e30" />
-        {Array.from({ length: cols * rows }).map((_, k) => { const q = rnd(i * 97 + k); if (q < 0.55) return null;
+        {i % 3 === 1 && <g><line x1={b.x + b.w / 2} y1={y - b.h} x2={b.x + b.w / 2} y2={y - b.h - 70} stroke="#2a2250" strokeWidth={4} /><circle cx={b.x + b.w / 2} cy={y - b.h - 70} r={5} fill="#ff4d6d" opacity={(f + i * 9) % 36 < 18 ? 1 : 0.2} /></g>}
+        {(i === 4 || i === 12) && <g opacity={0.75 + 0.25 * Math.sin(f / 4 + i)}><rect x={b.x + 4} y={y - b.h + 30} width={b.w - 8} height={40} rx={6} fill="none" stroke={i === 4 ? "#ff6fd8" : "#7ae7ff"} strokeWidth={3} /><text x={b.x + b.w / 2} y={y - b.h + 60} textAnchor="middle" fontFamily={TITLE} fontWeight={800} fontSize={26} fill={i === 4 ? "#ffb8f0" : "#bff4ff"}>{i === 4 ? "TẾT" : "2027"}</text></g>}
+        {Array.from({ length: cols * rows }).map((_, k) => { const q = rnd(i * 97 + k); if (q < 0.55 || ((i === 4 || i === 12) && k < cols * 3)) return null;
           return <rect key={k} x={b.x + 5 + (k % cols) * 17} y={y - b.h + 8 + Math.floor(k / cols) * 26} width={9} height={13} fill={q > 0.85 ? "#9fe0ff" : "#ffcf7a"} opacity={0.55 + 0.4 * rnd(k + Math.floor(f / 40) * 3 + i)} />; })}</g>; })}</g>
     {bridge && <g transform={`translate(${-cam * 0.12},0)`}><rect x={-200} y={y - 46} width={W + 400} height={16} fill="#0e0a24" />
       {[250, 830].map((px) => <g key={px}><path d={`M${px - 12},${y - 30} L${px - 6},${y - 280} L${px + 6},${y - 280} L${px + 12},${y - 30} Z`} fill="#0e0a24" />
@@ -152,7 +157,9 @@ const Roof: React.FC<{ y: number; rail?: boolean }> = ({ y, rail = true }) => <g
   {rail && <g><rect y={y - 120} width={W} height={10} fill="#3a3358" />{Array.from({ length: 19 }).map((_, i) => <rect key={i} x={i * 60} y={y - 120} width={6} height={120} fill="#3a3358" />)}<rect y={y - 60} width={W} height={5} fill="#3a3358" />
     <Fairy x0={-20} y0={y - 120} x1={540} y1={y - 120} sag={18} n={10} /><Fairy x0={540} y0={y - 120} x1={1100} y1={y - 120} sag={18} n={10} /></g>}
   <g transform={`translate(90,${y + 120})`}><rect x={-50} y={-70} width={100} height={70} rx={8} fill="#5a3a2a" />{[-40, 0, 40, -20, 20].map((dx, i) => <ellipse key={i} cx={dx} cy={-110 - (i % 2) * 40} rx={36} ry={60} fill={i % 2 ? "#2f6a4a" : "#3c8a5a"} transform={`rotate(${dx / 2},${dx},-80)`} />)}</g>
-  <g transform={`translate(990,${y + 150})`}><rect x={-50} y={-70} width={100} height={70} rx={8} fill="#5a3a2a" />{[-30, 0, 30].map((dx, i) => <ellipse key={i} cx={dx} cy={-120} rx={40} ry={70} fill={i % 2 ? "#2f6a4a" : "#3c8a5a"} transform={`rotate(${dx / 2},${dx},-80)`} />)}</g>
+  <Quat x={985} y={y + 190} s={0.8} />
+  {rail && <g><rect x={20} y={y - 520} width={10} height={420} fill="#2a2440" /><rect x={1050} y={y - 520} width={10} height={420} fill="#2a2440" /><Fairy x0={25} y0={y - 520} x1={1055} y1={y - 520} sag={60} n={26} />
+    {[140, 330, 750, 940].map((lx, i) => <RedLantern key={lx} x={lx} y={y - 520 + 60 * 4 * ((lx - 25) / 1030) * (1 - (lx - 25) / 1030) + 120 + (i % 2) * 20} s={0.42} />)}</g>}
 </g>;
 // sky lantern: glowing paper shell, flame, optional wish written on it
 const Lantern: React.FC<{ x: number; y: number; s?: number; t?: string; r?: number }> = ({ x, y, s = 1, t, r = 0 }) => {
@@ -245,10 +252,36 @@ const ShootingStar: React.FC<{ at: number }> = ({ at }) => {
 };
 const Promenade: React.FC<{ y: number }> = ({ y }) => <g><rect y={y} width={W} height={H - y} fill="#241c3a" /><rect y={y} width={W} height={22} fill="#3a3058" />
   {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={i * 100 - 20} y={y - 70} width={8} height={70} fill="#3a3058" />)}<rect y={y - 74} width={W} height={8} fill="#3a3058" /></g>;
+// firework smoke drifting across the sky
+const Smoke: React.FC<{ y?: number; o?: number }> = ({ y = 420, o = 1 }) => {
+  const f = useCurrentFrame();
+  return <g opacity={o}>{Array.from({ length: 7 }).map((_, i) => <ellipse key={i} cx={((rnd(i) * 1500 + f * (0.6 + rnd(i * 3))) % 1600) - 260} cy={y + rnd(i * 5) * 420} rx={260 + rnd(i * 7) * 200} ry={60 + rnd(i * 9) * 50} fill="#c8b0e8" opacity={0.07} />)}</g>;
+};
+const Horizon: React.FC<{ y: number }> = ({ y }) => { const id = useId().replace(/:/g, "");
+  return <g><defs><linearGradient id={`${id}h`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ff7aa8" stopOpacity={0.35} /><stop offset="1" stopColor="#ff7aa8" stopOpacity={0} /></linearGradient></defs><rect y={y - 520} width={W} height={520} fill={`url(#${id}h)`} /></g>; };
+// tree wrapped in fairy lights
+const LightTree: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const f = useCurrentFrame();
+  return <g transform={`translate(${x},${y}) scale(${s})`}><path d="M-22,0 L-12,-330 L12,-330 L22,0 Z M0,-250 L-110,-380 M0,-290 L100,-400" stroke="#2a1a24" strokeWidth={14} fill="#2a1a24" />
+    <ellipse cy={-470} rx={210} ry={190} fill="#123024" opacity={0.85} /><ellipse cx={-120} cy={-380} rx={120} ry={100} fill="#123024" opacity={0.85} /><ellipse cx={130} cy={-390} rx={120} ry={100} fill="#123024" opacity={0.85} />
+    {Array.from({ length: 70 }).map((_, i) => { const a = rnd(i) * Math.PI * 2, rr = Math.sqrt(rnd(i * 3)), cx = Math.cos(a) * rr * 230, cy = -440 + Math.sin(a) * rr * 180, on = 0.6 + 0.4 * Math.sin(f / 6 + i * 1.7);
+      return <g key={i}><circle cx={cx} cy={cy} r={14} fill="#ffcf7a" opacity={0.15 * on} /><circle cx={cx} cy={cy} r={5} fill={i % 5 ? "#ffe6a8" : "#ff9ec4"} opacity={on} /></g>; })}</g>;
+};
+// kumquat tree in a pot (Tết)
+const Quat: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x},${y}) scale(${s})`}><path d="M-70,0 L70,0 L55,-110 L-55,-110 Z" fill="#b8302a" /><rect x={-62} y={-120} width={124} height={18} rx={6} fill={GOLD} />
+  <ellipse cy={-250} rx={120} ry={140} fill="#2f6a3a" /><ellipse cx={-40} cy={-300} rx={70} ry={70} fill="#3c8a4a" />
+  {Array.from({ length: 22 }).map((_, i) => <circle key={i} cx={(rnd(i) - 0.5) * 200} cy={-250 + (rnd(i * 3) - 0.5) * 230} r={11} fill="#ff9a1a" />)}</g>;
+// lamp-lit riverside park: distant city and fireworks, light-wrapped trees, lamps, bokeh in front
+const Park: React.FC<{ hy?: number; dim?: number; pink?: boolean }> = ({ hy = 1300, dim = 1, pink }) => <g>
+  <Sky top={pink ? "#1a0828" : "#060726"} bot={pink ? "#5a2048" : "#2a1650"} /><Show seed={70} every={24} base={hy - 150} y0={160} y1={hy - 650} s={0.6} hearts={false} /><Smoke y={300} />
+  <g opacity={0.6}><Skyline y={hy} bridge={false} /></g><Horizon y={hy} />
+  <rect y={hy} width={W} height={H - hy} fill="#1a1430" /><path d={`M300,${H} L470,${hy} L610,${hy} L780,${H} Z`} fill="#2a2240" />
+  <LightTree x={110} y={hy + 120} s={1.1} /><LightTree x={990} y={hy + 160} s={1.2} /><LampOn x={300} y={hy + 40} on={1} s={0.9} /><LampOn x={760} y={hy + 40} on={1} s={0.9} />
+  <Dots n={14} o={0.8 * dim} /><rect width={W} height={H} fill="#000" opacity={1 - dim} /></g>;
 // standard "riverside at night": sky + fireworks, skyline, river reflecting both
 const Riverside: React.FC<{ hy?: number; show?: boolean; seed?: number; every?: number; cam?: number; hearts?: boolean }> = ({ hy = 1150, show = true, seed = 1, every = 16, cam = 0, hearts }) => {
   const scene = <g>{show && <Show seed={seed} every={every} base={hy - 40} y1={hy - 500} hearts={hearts} />}<Skyline y={hy} cam={cam} /></g>;
-  return <g><Sky />{scene}<River y={hy}>{scene}</River></g>;
+  return <g><Sky /><Horizon y={hy} />{scene}<Smoke y={hy - 900} /><River y={hy}>{scene}</River></g>;
 };
 
 // ---------- scenes (song seconds in comments) ----------
@@ -384,20 +417,20 @@ const S22 = () => {
 // 23 (87.5) "mặt cười … khoe": his grin, a lit sparkler raised
 const S23 = () => {
   const f = useCurrentFrame();
-  return <Cam from={[0, 0, 1]} to={[0, -40, 1.06]}><Bg top="#120a2a" bot="#4a2040" /><Dots n={22} /><Him x={540} y={2350} s={2.6} pose={{ rA1: -150 + Math.sin(f / 5) * 6, rA2: 0, rHold: <Sparkler len={130} burn={ease(f, 0, 300) * 0.4} />, head: 6 }} /><Kira n={10} x={500} y={200} w={400} h={500} c="#ffe6a8" /></Cam>;
+  return <Cam from={[0, 0, 1]} to={[0, -40, 1.06]}><Park /><Him x={540} y={2350} s={2.6} pose={{ rA1: -150 + Math.sin(f / 5) * 6, rA2: 0, rHold: <Sparkler len={130} burn={ease(f, 0, 300) * 0.4} />, head: 6 }} /><Kira n={10} x={500} y={200} w={400} h={500} c="#ffe6a8" /></Cam>;
 };
 // 24 (90.2) "đây rồi": two sparklers draw a heart in the air
 const HEART_D = "M540,860 C380,700 300,560 380,470 C440,410 520,440 540,520 C560,440 640,410 700,470 C780,560 700,700 540,860 Z";
 const S24 = () => {
   const f = useCurrentFrame();
   const p = ease(f, 0, 56);
-  return <g><Bg top="#0a0826" bot="#3a1a40" /><Dots n={14} /><path d={HEART_D} fill="none" stroke={GOLD} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} style={{ filter: "drop-shadow(0 0 16px #ffb347)" }} />
+  return <g><Park /><path d={HEART_D} fill="none" stroke={GOLD} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} style={{ filter: "drop-shadow(0 0 16px #ffb347)" }} />
     <She x={330} y={GY} s={ST} pose={{ rA1: -140, rA2: -10, rHold: <Sparkler len={120} /> }} smile={0.9} /><Him x={760} y={GY} s={ST} pose={{ lA1: 140, lA2: 10, rA1: -150, rA2: 0, rHold: <Sparkler len={120} /> }} /></g>;
 };
 // 25 (92.5) "vui thế nên em lại sợ": her smile fades as her sparkler burns down
 const S25 = () => {
   const f = useCurrentFrame();
-  return <Cam from={[0, 0, 1.04]} to={[0, 40, 1.12]}><Bg top="#0a0a22" bot="#2a1a3a" /><Dots n={16} o={1 - ease(f, 40, 100) * 0.6} />
+  return <Cam from={[0, 0, 1.04]} to={[0, 40, 1.12]}><Park dim={1 - ease(f, 40, 100) * 0.45} />
     <She x={540} y={2550} s={3.0} pose={{ head: 4 + ease(f, 30, 80) * 4, rA1: -120, rA2: -30, rHold: <Sparkler len={110} burn={ease(f, 0, 100)} /> }} smile={0.9 - ease(f, 20, 80) * 1.0} /></Cam>;
 };
 // 26 (96.1) "một mai mình rời xa nhau": the frame splits and the two halves drift apart
@@ -412,13 +445,13 @@ const S26 = () => {
     <rect x={540 - g - 3} width={6} height={H} fill="#fff" opacity={0.5} /><rect x={540 + g - 3} width={6} height={H} fill="#fff" opacity={0.5} /></g>;
 };
 // 27 (100.2) "anh thơm má em": a kiss on her cheek, hearts pop
-const S27 = () => <Cam from={[0, 0, 1.04]} to={[0, -40, 1.1]}><Bg top="#2a0a2a" bot="#7a2a4a" /><Dots n={20} />
+const S27 = () => <Cam from={[0, 0, 1.04]} to={[0, -40, 1.1]}><Park pink />
   <Him x={740} y={2250} s={2.4} pose={{ lean: -7, head: -16 }} /><She x={370} y={2250} s={2.4} pose={{ head: -6 }} smile={1} quiet /><Hearts x={500} y={1000} n={10} spread={300} at={10} /></Cam>;
 // 28 (102.4) "này…": he twirls her, laughter, confetti of light
 const S28 = () => {
   const f = useCurrentFrame();
   const t = ease(f, 6, 70);
-  return <g><Bg top="#160a2a" bot="#5a2a4a" /><Fairy x0={-20} y0={260} x1={1100} y1={300} sag={80} n={22} /><Fairy x0={-20} y0={520} x1={1100} y1={480} sag={60} n={22} /><Dots n={14} />
+  return <g><Park pink /><Fairy x0={-20} y0={260} x1={1100} y1={300} sag={80} n={22} /><Fairy x0={-20} y0={520} x1={1100} y1={480} sag={60} n={22} /><Dots n={14} />
     <Him x={720} y={GY} s={ST} pose={{ lA1: 150, lA2: 10 }} /><Spin x={440} t={t * 2} front={<She x={440} y={GY} s={ST} pose={{ rA1: -150, rA2: 0 }} smile={1} />} back={<She x={440} y={GY} s={ST} back />} /><Petals n={20} c={["#ffe6a8", "#ff9ec4", "#9fe0ff"]} speed={0.8} /></g>;
 };
 // 29 (105.8) the year in polaroids
@@ -427,7 +460,7 @@ const Pol: React.FC<{ x: number; y: number; r: number; at: number; children: Rea
   const p = interpolate(f, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   return <g transform={`translate(${x},${y - (1 - p) * 300}) rotate(${r * p}) scale(0.62)`} opacity={Math.min(1, f / 6)}><Polaroid>{children}</Polaroid></g>;
 };
-const S29 = () => <g><Bg top="#2a1a2a" bot="#5a3a3a" /><Dots n={14} />
+const S29 = () => <g><Bg top="#2a1a2a" bot="#5a3a3a" /><rect y={0} width={W} height={H} fill="#6a4030" /><g opacity={0.25}>{Array.from({ length: 12 }).map((_, i) => <rect key={i} y={i * 170} width={W} height={4} fill="#3a2018" />)}</g><Fairy x0={-20} y0={140} x1={1100} y1={180} sag={60} n={20} /><Dots n={10} />
   <Pol x={330} y={560} r={-8} at={0}><Bg top="#0a0826" bot="#3a1a50" /><Firework x={0} y={-150} at={-30} r={160} /><She x={-60} y={200} s={0.55} back quiet /><Him x={60} y={200} s={0.55} back /></Pol>
   <Pol x={720} y={950} r={7} at={14}><Bg top="#3a1030" bot="#c84a4a" /><Peach x={-260} y={-60} s={0.7} /><She x={-60} y={200} s={0.6} smile={1} quiet /><Him x={70} y={200} s={0.6} /></Pol>
   <Pol x={380} y={1380} r={-4} at={28}><Bg top="#100a34" bot="#5a2858" /><Lantern x={-70} y={-100} s={1.2} t="ANH" /><Lantern x={90} y={-60} s={1.1} t="EM" /></Pol></g>;
@@ -440,7 +473,7 @@ const S31 = () => {
   const f = useCurrentFrame();
   const run = f < 66;
   const x = -150 + ease(f, 0, 66, 0, 1, Easing.inOut(Easing.quad)) * 680;
-  return <Cam from={[0, 0, 1]} to={[0, -40, 1.08]}><Bg top="#160a2a" bot="#5a2a4a" /><Fairy x0={-20} y0={300} x1={1100} y1={240} sag={90} n={22} /><Fairy x0={-20} y0={600} x1={1100} y1={640} sag={50} n={22} /><Dots n={18} /><Roof y={1520} rail={false} />
+  return <Cam from={[0, 0, 1]} to={[0, -40, 1.08]}><Riverside hy={1150} seed={31} every={18} /><Roof y={1520} />
     {run ? <g><Him x={720} y={GY} s={ST} pose={{ lA1: 60, lA2: 0, rA1: -60, rA2: 0, head: -4 }} />{sheWalk(f * 1.8, ST, x, GY)}</g>
       : <g><Him x={640} y={GY} s={ST} pose={{ lA1: 40, lA2: -120, rA1: -40, rA2: 120, head: -10 }} /><She x={540} y={GY} s={ST} pose={{ lean: -6, head: -10, rA1: -60, lA1: 60 }} smile={1} /><Hearts x={590} y={900} n={8} at={66} /></g>}</Cam>;
 };
@@ -489,7 +522,7 @@ const S38 = () => {
 const S39 = () => {
   const f = useCurrentFrame();
   const p = ease(f, 6, 40);
-  return <g><Bg top="#1a0a2a" bot="#4a1a40" /><Firework x={540} y={500} at={-18} r={320} kind="heart" n={56} c="#ffd166" c2="#ff9ec4" w={1.3} /><Dots n={12} />
+  return <g><Sky /><g opacity={0.5}><Skyline y={1300} bridge={false} /></g><Horizon y={1300} /><Firework x={540} y={500} at={-18} r={320} kind="heart" n={56} c="#ffd166" c2="#ff9ec4" w={1.3} /><Dots n={12} />
     <g transform="translate(540,1900) rotate(-4) scale(2.2)"><BigHand x={0} y={0} rot={0} sleeve="#e0394f" skin="#f3d6bd" />
       <g transform={`translate(18,${-300 + p * 120})`}><rect x={-20} y={-8} width={40} height={16} rx={8} fill={GOLD} /><path d="M0,-30 L12,-18 L0,-6 L-12,-18 Z" fill="#e8f8ff" /></g></g>
     <Kira n={12} x={480} y={1100} w={200} h={300} c="#fff" o={ease(f, 36, 46)} /></g>;
@@ -529,42 +562,49 @@ const CUTS: [React.FC, number, Enter][] = [
   [S33, 116.2, "flash"], [S34, 118.9, "zoom"], [S35, 120.4, "fade"], [S36, 123.3, "slide"], [S37, 125.5, "fade"], [S38, 127.5, "zoom"], [S39, 130.9, "pop"],
   [S40, 132.9, "fade"], [S41, 135.7, "fade"], [S42, 140.5, "whip"], [S43, 143.5, "cut"], [S44, 145.0, "fade"],
 ];
-const SCENES = CUTS.map(([C, at, enter], i) => ({ C, at: A(at), enter, zoom: (i % 2 ? [1, 1.04] : [1.04, 1]) as [number, number] }));
+const ALL = CUTS.map(([C, at, enter], i) => ({ C, song: at, enter, zoom: (i % 2 ? [1, 1.04] : [1.04, 1]) as [number, number] }));
 
-const usePunch = () => {
-  const t = useCurrentFrame() / FPS;
+// t = song seconds
+const usePunch = (start: number) => {
+  const t = useCurrentFrame() / FPS + start;
   let last = -9;
-  for (const b of BEATS12) { if (b - START <= t) last = b - START; else break; }
-  const loud = (t > A(37) && t < A(68.3)) || (t > A(77.4) && t < A(84.9)) || (t > A(116.2) && t < A(147.5));
+  for (const b of BEATS12) { if (b <= t) last = b; else break; }
+  const loud = (t > 37 && t < 68.3) || (t > 77.4 && t < 84.9) || (t > 116.2 && t < 147.5);
   return 1 + (loud ? 0.01 : 0.004) * Math.exp(-(t - last) * 9);
 };
 
-const Hook12: React.FC = () => {
+const Hook12: React.FC<{ start: number; gated?: boolean }> = ({ start, gated }) => {
+  const env = gated ? ENV12V : ENV12;
   useFonts();
   const f = useCurrentFrame();
-  const end = fr(A(END));
+  const end = fr(END - start);
+  const SCENES = ALL.filter((s) => s.song >= start - 0.01).map((s) => ({ ...s, at: s.song - start }));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${usePunch()})` }}>
+      <AbsoluteFill style={{ transform: `scale(${usePunch(start)})` }}>
         {SCENES.map((s, i) => {
           const from = fr(s.at);
           const to = i + 1 < SCENES.length ? fr(SCENES[i + 1].at) + T : end;
           return (
             <Sequence key={i} from={from} durationInFrames={to - from}>
-              <AtCtx.Provider value={from + fr(START)}>
+              <AtCtx.Provider value={from + fr(start)}><EnvCtx.Provider value={env}>
                 <SceneWrap enter={s.enter} zoom={s.zoom}><Defs /><Defs9 /><s.C /></SceneWrap>
-              </AtCtx.Provider>
+              </EnvCtx.Provider></AtCtx.Provider>
             </Sequence>
           );
         })}
       </AbsoluteFill>
       <Polish />
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [end - 45, end], [0, 1], clamp) }} />
-      <Audio src={staticFile("song11.mp3")} trimBefore={fr(START)} volume={(v) => interpolate(v, [0, 15, end - 60, end], [0, 1, 1, 0], clamp)} />
+      <Audio src={staticFile("song11.mp3")} trimBefore={fr(start)} volume={(v) => interpolate(v, [0, 15, end - 60, end], [0, 1, 1, 0], clamp)} />
     </AbsoluteFill>
   );
 };
 
 export const Hook12Composition = () => (
-  <Composition id="NgamPhaoHoa" component={Hook12} durationInFrames={fr(A(END))} fps={FPS} width={W} height={H} />
+  <>
+    <Composition id="NgamPhaoHoa" component={Hook12} defaultProps={{ start: START }} durationInFrames={fr(A(END))} fps={FPS} width={W} height={H} />
+    {/* from 0:45 of the full cut (song 1:22.8, the heart + "Chúc Mừng Năm Mới"), syllable-gated mouth */}
+    <Composition id="NgamPhaoHoa45" component={Hook12} defaultProps={{ start: S45, gated: true }} durationInFrames={fr(END - S45)} fps={FPS} width={W} height={H} />
+  </>
 );

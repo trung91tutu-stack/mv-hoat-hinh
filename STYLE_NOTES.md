@@ -35,3 +35,8 @@
   Wifi motif (3 bars → 0 → one last flicker), Phone + Bubble ("Đã xem", "Không gửi được"), Toast, Tower, GTitle, Noise, Scan.
 - Story beats as UI states: seen-no-reply, send fails at 99%, retry ×3, draft never sent, "Đang kết nối lại…" forever.
 - Never put a glow circle on a face/head; props in a hand must sit ON the palm (check stills).
+
+## Mouth (learned on NgamPhaoHoa45)
+- Raw 300–3000Hz RMS keeps the mouth moving through instrumentals. Gate it with ASR word starts: open per syllable,
+  close for ~2 frames between words, held notes stay open only while the level stays up (see `env12v.ts`).
+- Woman `sing` draws a D-shaped open mouth (teeth + tongue) and hides the smile line while singing.

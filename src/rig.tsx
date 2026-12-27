@@ -335,7 +335,7 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
                 ))}
               </g>
             )}
-            {smile !== undefined && !back && (
+            {smile !== undefined && !back && sing === undefined && (
               <g>
                 <path d={`M-14,-36 Q0,${-36 + smile * 14} 14,-36`} fill="none" stroke="#8a3b3b" strokeWidth={4} strokeLinecap="round" />
                 <ellipse cx={o.eyes ? -29 : -24} cy={o.eyes ? -40 : -48} rx={10} ry={6} fill="#ff8fa3" opacity={Math.max(0, smile) * 0.7} />
@@ -345,7 +345,10 @@ export const Woman: React.FC<{ x: number; y: number; s?: number; pose?: Pose; wi
             {/* singing: mouth opens with the vocal level (0..1) */}
             {sing !== undefined && !back && (
               <g>
-                <ellipse cx={0} cy={-32} rx={7 + sing * 4} ry={2 + sing * 11} fill="#6a2232" />
+                {/* open mouth: flat upper lip, rounded lower lip, teeth line + tongue as it opens */}
+                <path d={`M${-10 - sing * 4},-37 Q0,-39 ${10 + sing * 4},-37 Q${7 + sing * 3},${-35 + sing * 14} 0,${-34 + sing * 16} Q${-7 - sing * 3},${-35 + sing * 14} ${-10 - sing * 4},-37 Z`} fill="#7a2434" stroke="#8a3b3b" strokeWidth={2} strokeLinejoin="round" />
+                <ellipse cx={0} cy={-34 + sing * 10} rx={4 + sing * 3} ry={1.5 + sing * 3} fill="#e86a7a" />
+                {sing > 0.3 && <rect x={-7 - sing * 3} y={-37} width={14 + sing * 6} height={3.5} rx={1.5} fill="#fff" />}
                 <ellipse cx={o.eyes ? -29 : -24} cy={o.eyes ? -40 : -50} rx={10} ry={6} fill="#ff8fa3" opacity={0.35 + sing * 0.3} />
                 <ellipse cx={o.eyes ? 29 : 24} cy={o.eyes ? -40 : -50} rx={10} ry={6} fill="#ff8fa3" opacity={0.35 + sing * 0.3} />
               </g>
